@@ -91,7 +91,8 @@ def main():
 
     # Validate paths using pathlib
     for tab in tabs:
-        full_path = home / tab.path
+        full_path = Path(tab.path) if tab.path.startswith("/") else home / tab.path
+
         if full_path.is_dir():
             valid_tabs.append((tab.title, full_path))
         else:
